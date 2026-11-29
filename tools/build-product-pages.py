@@ -17,7 +17,7 @@ import datetime
 from string import Template
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from seo_content import CATEGORIES, MISC, BUYING, ORDERING, JA_LABELS  # noqa: E402
+from seo_content import CATEGORIES, MISC, BUYING, ORDERING, JA_LABELS, CONTEXT_LINKS  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = 'https://wenguhall.com'
@@ -128,6 +128,21 @@ def esc(v):
     return html.escape(v, quote=True)
 
 
+LINK_RE = re.compile(r'\[\[([^\]|]+)\|([^\]]+)\]\]')
+
+
+def rich(text):
+    """Escape text, then turn [[/path|label]] into internal links."""
+    parts = []
+    last = 0
+    for m in LINK_RE.finditer(text):
+        parts.append(esc(text[last:m.start()]))
+        parts.append('<a href="%s">%s</a>' % (esc(m.group(1)), esc(m.group(2))))
+        last = m.end()
+    parts.append(esc(text[last:]))
+    return ''.join(parts)
+
+
 def topnav(prefix):
     links = ''.join('<a href="%sc/%s.html">%s</a>' % (prefix, c['slug'], esc(c['nav']))
                     for c in CATEGORIES)
@@ -139,7 +154,7 @@ def sections_html(sections, extra=None):
     for h, paras in sections:
         out.append('    <h2>%s</h2>' % esc(h))
         for para in paras:
-            out.append('    <p>%s</p>' % esc(para))
+            out.append('    <p>%s</p>' % rich(para))
         if extra and h in extra:
             out.append('    <p>%s</p>' % esc(extra[h]))
     return '\n'.join(out)
@@ -379,7 +394,8 @@ def page(p, items):
         desc=e(p['desc']),
         specs=specs,
         glance=glance,
-        guide=sections_html(sections, piece_notes(p, cat)),
+        guide=sections_html(sections, piece_notes(p, cat)) + (
+            '\n    <p>%s</p>' % rich(CONTEXT_LINKS[p['sku']]) if p['sku'] in CONTEXT_LINKS else ''),
         ordering='\n'.join('    <p>%s</p>' % e(x) for x in ORDERING).replace(
             'shipping and returns terms', '<a href="../policies.html">shipping and returns terms</a>'),
         related_title=e('More %s' % (cat['nav'].lower() if cat else 'pieces')),
@@ -488,7 +504,7 @@ def cat_page(c, items):
         shared_css=SHARED_CSS,
         topnav=topnav('../'),
         h1=e(c['h1']),
-        intro=e(c['intro']),
+        intro=rich(c['intro']),
         count=count,
         cards='\n'.join(card(p, '../') for p in members),
         guide=sections_html(c['guide'] + [BUYING]),

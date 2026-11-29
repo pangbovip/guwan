@@ -29,7 +29,7 @@ CATEGORIES = [
                 'Capacity matters more than most first-time buyers expect. Pots under about 150 cc suit solo gongfu-style brewing with many short infusions; 150-300 cc serves two to four small cups; larger pots and lidded mugs suit sharing or longer, everyday brews.',
             ]),
             ('Shape and decoration', [
-                'Classic forms such as the shipiao (stone ladle), the pear form and the bamboo-node cylinder pour differently and suit different teas, while carved, slip-painted or gilt pots are as much for display as for brewing. When you receive a pot, check that the lid sits snugly and the spout pours a clean, unbroken stream.',
+                'Classic forms such as the shipiao (stone ladle), the pear form and the bamboo-node cylinder pour differently and suit different teas, while carved, slip-painted or gilt pots are as much for display as for brewing. When you receive a pot, check that the lid sits snugly and the spout pours a clean, unbroken stream. For cups and bowls to go with a pot, see the [[/c/porcelain-teacups.html|Jingdezhen porcelain teacups and tea bowls]].',
             ]),
             ('Caring for a zisha teapot', [
                 'Rinse a new pot with hot water before first use, never use detergent, and let it dry completely with the lid off. Many drinkers dedicate one pot to one family of tea - oolong, pu-erh or black tea - so that flavours do not mix in the porous clay.',
@@ -45,10 +45,10 @@ CATEGORIES = [
         title='Jade Pendants, Guanyin Amulets & Jewelry',
         h1='Jade Pendants, Guanyin Amulets & Jewelry',
         meta='Hand-carved Hotan and Russian nephrite pendants - Guanyin, Buddha, safety buckle and cicada - plus amber, turquoise and jade jewelry. Free insured shipping.',
-        intro='Carved and plain pendants in nephrite from Hotan and Russia, a jadeite Guanyin from Myanmar, Baltic amber and turquoise, together with a jade bead necklace and a jade gourd ring. Each piece is one of a kind and has its own page with photographs and, where measured, size and weight.',
+        intro='Carved and plain pendants in nephrite from Hotan and Russia, a jadeite Guanyin from Myanmar, Baltic amber and turquoise, together with a jade bead necklace and a jade gourd ring. Each piece is one of a kind and has its own page with photographs and, where measured, size and weight. For the stone before any carving, there is also an uncarved river-tumbled [[/p/J19.html|Hetian seed jade raw pebble]].',
         guide=[
             ('Pendants that carry a wish', [
-                'Carved pendants are among the oldest forms of Chinese jade jewellery, and many carry a wish as well as a design. Guanyin, the bodhisattva of compassion, is traditionally worn for protection; the round ping\'an kou or "safety buckle" stands for peace and safe travels; the gourd (hulu) is associated with blessings and good fortune; the cicada with renewal. A plain tag lets the material speak for itself.',
+                'Carved pendants are among the oldest forms of Chinese jade jewellery, and many carry a wish as well as a design. Guanyin, the bodhisattva of compassion, is traditionally worn for protection; the round ping\'an kou or "safety buckle" stands for peace and safe travels; the gourd (hulu) is associated with blessings and good fortune; the cicada with renewal; a seated Buddha, such as the [[/p/J06.html|black jade Buddha relief pendant]], is worn in the same spirit. A plain tag lets the material speak for itself.',
             ]),
             ('Nephrite, jadeite, amber and turquoise', [
                 'Most pendants here are nephrite, the tough, slightly waxy stone that Chinese carvers have worked for millennia; Hotan in Xinjiang is its most famous source, and fine white nephrite is prized for an even colour and an oily lustre. Jadeite is a different mineral, usually glassier and often brighter green. Baltic amber is fossilised tree resin, very light and warm in the hand, and turquoise is a soft, porous stone.',
@@ -73,7 +73,7 @@ CATEGORIES = [
         intro='Bead bracelets in nephrite jade from Hotan and Russia, a chatoyant green stone from Myanmar, Baltic amber and Hainan huanghuali rosewood. Each bracelet is one of a kind; bead size and weight are listed wherever we have measured them.',
         guide=[
             ('Everyday natural materials', [
-                'A bead bracelet is the easiest way to live with natural materials every day. Most bracelets here are nephrite jade in white, celadon, green, black and qinghua (black-and-white) colours, alongside amber and wood. The material and source of each bracelet are stated on its own page.',
+                'A bead bracelet is the easiest way to live with natural materials every day. Most bracelets here are nephrite jade in white, celadon, green, black and qinghua (black-and-white) colours, alongside amber and wood. The [[/p/J31.html|Qinghua black-and-white jade bead bracelet]] shows that ink-wash patterning on a milky ground. The material and source of each bracelet are stated on its own page.',
             ]),
             ('Nephrite, amber and wood', [
                 'Nephrite is tough and slightly waxy to the touch, which is why it has been carved and worn in China for thousands of years. Amber is fossilised tree resin: very light, warm in the hand and much softer than stone. Huanghuali is a dense, fragrant rosewood whose grain deepens with handling. Dense stone beads feel noticeably heavier on the wrist than amber or wood of the same size.',
@@ -160,6 +160,13 @@ MISC = {
             'Carved gourds are made from natural dried gourd shell, a light material that is sensitive to moisture and strong sunlight. Display it away from damp, direct sun and heat, dust it with a soft brush, and handle it with dry hands so the carved surface stays crisp.',
         ]),
     ],
+}
+
+# Extra one-sentence links on selected product pages.
+# Facts must match the linked piece's own catalogue text. Markup: [[/path|label]].
+CONTEXT_LINKS = {
+    'J21': 'The same kind of river-tumbled Hetian seed jade, left uncarved, is also on the site as the [[/p/J19.html|Hetian seed jade raw pebble]].',
+    'J12': 'A carved pendant in a similar near-black jade is the [[/p/J06.html|black jade Buddha relief pendant]].',
 }
 
 BUYING = ('Buying from Wen Gu Hall', [
